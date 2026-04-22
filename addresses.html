@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAB Shipping - عناوين الشحن الدولية</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .address-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .address-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 2px solid #eee;
+            height: fit-content;
+            text-align: center; /* جعل النصوص في منتصف البطاقة */
+        }
+        
+        /* ألوان التمييز بالترتيب المطلوبة */
+        .air-card { border-top: 8px solid #000000; }   /* 1. الصين جوي */
+        .sea-card { border-top: 8px solid #000000; }   /* 2. الصين بحري */
+        .dubai-card { border-top: 8px solid #000000; }    /* 3. دبي */
+        .ksa-card { border-top: 8px solid #000000; }   /* 4. السعودية */
+
+        .country-header {
+            display: flex;
+            justify-content: center; /* توسيط الهيدر */
+            align-items: center;
+            flex-direction: column; /* جعل التاج تحت العنوان في الموبايل */
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .country-header h3 { margin: 0; font-size: 20px; color: #333; }
+        .tag { font-size: 11px; padding: 4px 10px; border-radius: 10px; font-weight: bold; color: #fff; }
+
+        .info-group { margin-bottom: 12px; }
+        .info-group label {
+            display: block;
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 4px;
+            font-weight: 600;
+            text-align: center; /* توسيط العناوين الجانبية */
+        }
+        .copy-box {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 10px 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .copy-box:hover { border-color: #c20909; background: #fff; }
+        .copy-box span { 
+            font-size: 13px; 
+            color: #000; 
+            direction: ltr; 
+            text-align: center; /* توسيط النص داخل صندوق النسخ */
+            word-break: break-all; 
+            width: 100%; 
+        }
+        .copy-box.rtl-span span { direction: rtl; text-align: center; }
+        .copy-icon { background: #eee; color: #666; padding: 2px 6px; border-radius: 4px; font-size: 10px; margin-right: 5px; }
+
+        .alert-box {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 30px;
+            font-size: 14px;
+            text-align: center;
+            border: 1px solid #ffeeba;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container" style="max-width: 1200px; margin: 30px auto; padding: 20px;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <img src="https://uab.ly/img/logo.png" alt="UAB Logo" style="width: 180px;">
+            <h2 style="color: #333; margin-top: 15px;"> عناوين مخازن أم البحار  </h2>
+            <p style="color: #000000;">ملاحظة: مخزن الصين الشحن الجوي منفصل عن مخزن الشحن البحري.</p>
+        </div>
+
+        <div class="address-grid">
+            
+            <div class="address-card air-card">
+                <div class="country-header">
+                    <h3>🇨🇳 الصين - شحن جوي </h3>
+                    <span class="tag" style="background: #000000;"> شحن جوي فقط </span>
+                </div>
+                <div class="info-group"><label>العنوان بالصينية (Full Address)</label><div class="copy-box" onclick="copyThis(this)"><span>浙江省义乌市阳光大道与环城北路交汇处，深国际物流园A5-1-3</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>المقاطعة (Province)</label><div class="copy-box" onclick="copyThis(this)"><span>Zhejiang Province</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>المدينة (City)</label><div class="copy-box" onclick="copyThis(this)"><span>Yiwu City</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>الشارع / التقاطع (Street)</label><div class="copy-box" onclick="copyThis(this)"><span>Intersection of Yangguang Avenue and Huancheng North Road</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>المجمع (Complex)</label><div class="copy-box" onclick="copyThis(this)"><span>Shen International Logistics Park</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>رقم المبنى (Building)</label><div class="copy-box" onclick="copyThis(this)"><span>No.3, Building 5, Zone A</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>رقم هاتف المستودع</label><div class="copy-box" onclick="copyThis(this)"><span>+8617867898296</span><div class="copy-icon">نسخ</div></div></div>
+            </div>
+
+            <div class="address-card sea-card">
+                <div class="country-header">
+                    <h3>🇨🇳 الصين - شحن بحري</h3>
+                    <span class="tag" style="background: #000000;"> شحن بحري فقط </span>
+                </div>
+                <div class="info-group"><label>العنوان الكامل (Full Address)</label><div class="copy-box" onclick="copyThis(this)"><span>佛山市南海区里水镇里和路得胜段99号B1仓库</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>المسؤول (Contact Person)</label><div class="copy-box rtl-span" onclick="copyThis(this)"><span>邓为军</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>رقم الهاتف 1</label><div class="copy-box" onclick="copyThis(this)"><span>+8618169537440</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>رقم الهاتف 2</label><div class="copy-box" onclick="copyThis(this)"><span>+8613268383710</span><div class="copy-icon">نسخ</div></div></div>
+            </div>
+
+            <div class="address-card dubai-card">
+                <div class="country-header">
+                    <h3>🇦🇪 دبي (Dubai)</h3>
+                    <span class="tag" style="background: #333;">مخزن دبي</span>
+                </div>
+                <div class="info-group"><label>العنوان (Address)</label><div class="copy-box" onclick="copyThis(this)"><span>SHED.NO2, RAS AL KHOR, INDUSTRIAL AREA 2, DUBAI</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>العنوان 2 (Address 2)</label><div class="copy-box" onclick="copyThis(this)"><span>INDUSTRIAL AREA 2</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>الرمز البريدي (ZIP Code)</label><div class="copy-box" onclick="copyThis(this)"><span>171878</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>رقم الهاتف 1</label><div class="copy-box" onclick="copyThis(this)"><span>+971505967929</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>رقم الهاتف 2</label><div class="copy-box" onclick="copyThis(this)"><span>+971558492728</span><div class="copy-icon">نسخ</div></div></div>
+            </div>
+
+            <div class="address-card ksa-card">
+                <div class="country-header">
+                    <h3>🇸🇦 السعودية (الرياض)</h3>
+                    <span class="tag" style="background: #000000;">مخزن الرياض</span>
+                </div>
+                <div class="info-group"><label>المقاطعة</label><div class="copy-box rtl-span" onclick="copyThis(this)"><span>الرياض Riyadh</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>المدينة</label><div class="copy-box rtl-span" onclick="copyThis(this)"><span>الرياض Riyadh</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>الحي</label><div class="copy-box rtl-span" onclick="copyThis(this)"><span>المصانع Almasani</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>الشارع وتفاصيل العنوان</label><div class="copy-box rtl-span" onclick="copyThis(this)"><span>طريق الحائر تحت الكوبري، جانب مطعم زمزم</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>العنوان الوطني المختصر</label><div class="copy-box" onclick="copyThis(this)"><span>RLSB8296</span><div class="copy-icon">نسخ</div></div></div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="info-group"><label>رقم المبنى</label><div class="copy-box" onclick="copyThis(this)"><span>8296</span><div class="copy-icon">نسخ</div></div></div>
+                    <div class="info-group"><label>الرمز البريدي</label><div class="copy-box" onclick="copyThis(this)"><span>14714</span><div class="copy-icon">نسخ</div></div></div>
+                </div>
+                <div class="info-group"><label>الرقم الفرعي</label><div class="copy-box" onclick="copyThis(this)"><span>3911</span><div class="copy-icon">نسخ</div></div></div>
+                <div class="info-group"><label>رقم الهاتف</label><div class="copy-box" onclick="copyThis(this)"><span>+966530076521</span><div class="copy-icon">نسخ</div></div></div>
+                <a href="https://maps.app.goo.gl/Jw6oveHKLXSKKTX18?g_st=awb" target="_blank" style="text-decoration:none">
+                    <div class="copy-box" style="background:#e8f5e9; border-color:#28a745; justify-content:center"><span style="color:#28a745">📍 فتح الموقع في الخريطة</span></div>
+                </a>
+            </div>
+
+        </div>
+
+        <div class="alert-box">
+            ⚠️ <b>تذكير:</b> يرجى نسخ البيانات بدقة في خانات المورد، ولا تنسَ إضافة الـ <b>Mark</b> الخاص بك بجانب الاسم.
+        </div>
+    </div>
+
+    <script>
+        function copyThis(element) {
+            const text = element.querySelector('span').innerText;
+            const btn = element.querySelector('.copy-icon');
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = btn.innerText;
+                btn.innerText = "تم!";
+                btn.style.background = "#28a745"; btn.style.color = "#fff";
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = "#eee"; btn.style.color = "#666";
+                }, 1200);
+            });
+        }
+    </script>
+</body>
+</html>

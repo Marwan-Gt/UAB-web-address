@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAB Shipping - حاسبة الشحن</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="prices.js"></script>
+    <style>
+        .hidden { display: none; }
+        .or-divider { text-align: center; margin: 15px 0; font-size: 12px; color: #888; border-bottom: 1px solid #eee; line-height: 0.1em; }
+        .or-divider span { background:#fff; padding:0 10px; }
+        input, select { width: 100%; border: none; padding: 12px; outline: none; background: transparent; font-family: inherit; }
+        
+        .input-error { border: 2px solid #ff0000 !important; background-color: #fff0f0 !important; }
+        .error-text { color: #ff0000; font-size: 11px; margin-top: 5px; display: none; padding-right: 5px; }
+
+        .notes-container {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fdfdfd;
+            border-radius: 15px;
+            border-right: 4px solid #c20909;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .notes-container h4 { margin: 0 0 10px 0; color: #c20909; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+        .notes-list { list-style: none; padding: 0; margin: 0; }
+        .notes-list li { font-size: 13px; color: #555; margin-bottom: 10px; line-height: 1.6; display: flex; align-items: flex-start; gap: 8px; }
+        .notes-list li::before { content: "•"; color: #c20909; font-weight: bold; }
+
+        .actions-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .back-link {
+            text-align: center;
+            display: block;
+            padding: 12px;
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            background: #f0f0f0;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar"><div class="topbar-inner"><div class="brand"></div></div></header>
+
+    <div class="form-container">
+        <div class="form-logo-header"><img src="https://uab.ly/img/logo.png" alt="UAB Logo" style="width: 180px;"></div>
+        <h3 style="margin-bottom: 25px; color: #333; font-size: 18px;"> حاسبة الشحن التقديرية</h3>
+
+        <div class="input-field">
+            <label>شحن من:</label>
+            <div class="input-wrapper" id="countryWrapper">
+                <select id="calcCountry" onchange="updateUI(); clearError(this)">
+                    <option value="">إختر الدولة</option>
+                    <option value="China">الصين (China)</option>
+                    <option value="Dubai">دبي (Dubai)</option>
+                    <option value="KSA">السعودية (KSA)</option>
+                </select>
+            </div>
+            <span class="error-text" id="countryError">يرجى اختيار الدولة</span>
+        </div>
+
+        <div class="input-field">
+            <label>نوع الشحن:</label>
+            <div class="input-wrapper">
+                <select id="shippingType" onchange="updateUI()">
+                    <option value="جوي"> شحن جوي (Air)</option>
+                    <option value="بحري"> شحن بحري (Sea)</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="goodsWrapper" class="input-field hidden">
+            <label>نوع البضاعة:</label>
+            <div class="input-wrapper" id="goodsInputWrapper">
+                <select id="goodsType" onchange="clearError(this)">
+                    <option value="">-- إختر صنف البضاعة --</option>
+                </select>
+            </div>
+            <span class="error-text" id="goodsError">يرجى اختيار صنف البضاعة</span>
+        </div>
+
+        <div id="airFields" class="input-field">
+            <label>الوزن التقريبي (KG):</label>
+            <div class="input-wrapper" id="weightWrapper">
+                <input type="number" id="calcWeight" placeholder="0.00" oninput="clearError(this)">
+            </div>
+            <span class="error-text" id="weightError">يرجى إدخال الوزن</span>
+        </div>
+
+        <div id="seaFields" class="hidden">
+            <div class="input-field">
+                <label>أدخل CBM جاهز:</label>
+                <div class="input-wrapper" id="cbmWrapper">
+                    <input type="number" id="calcCbm" placeholder="0.000" oninput="clearError(this)">
+                </div>
+                <span class="error-text" id="cbmError">يرجى إدخال الحجم</span>
+            </div>
+            <p class="or-divider"><span>أو بالأبعاد</span></p>
+            <div class="input-field">
+                <div style="display: flex; gap: 5px;">
+                    <div class="input-wrapper"><input type="number" id="dimL" placeholder="طول" oninput="clearError(this)"></div>
+                    <div class="input-wrapper"><input type="number" id="dimW" placeholder="عرض" oninput="clearError(this)"></div>
+                    <div class="input-wrapper"><input type="number" id="dimH" placeholder="ارتفاع" oninput="clearError(this)"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions-wrapper">
+            <button class="custom-btn" id="calculateBtn"><span class="button_top" id="btnText"> احسب التكلفة </span></button>
+            <a href="#" onclick="history.back(); return false;" class="back-link"> عودة </a>
+        </div>
+
+        <div id="calcResult" style="display:none; margin-top:20px; padding:15px; border-radius:15px; background:#f8f9fa; border:2px solid #000; color:#000; font-weight:bold; text-align: center;">
+            التكلفة التقديرية: <span id="totalPrice" style="font-size: 1.4em; color: #c20909;">0</span>$
+        </div>
+
+        <div class="notes-container">
+            <h4>💡 ملاحظات هامة:</h4>
+            <ul class="notes-list">
+                <li>هذه الأسعار **تقديرية** وقد تختلف بناءً على تفاصيل الشحنة الفعلية عند الاستلام.</li>
+                <li>يتم احتساب **الوزن الحجمي** في الشحن الجوي إذا كان أكبر من الوزن الفعلي.</li>
+                <li>لمعرفة تكلفة شحن المعدات الطبية، يرجى التواصل مع خدمة العملاء.</li>
+                <li>يرجى التأكد من نوع البضاعة، وفي حال عدم معرفة نوعها يرجى الاستفسار من خدمة عملاء أم البحار.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let isResultView = false;
+        function updateUI() {
+            const country = document.getElementById('calcCountry').value;
+            const type = document.getElementById('shippingType').value;
+            document.getElementById('airFields').classList.toggle('hidden', type === 'بحري');
+            document.getElementById('seaFields').classList.toggle('hidden', type === 'جوي');
+            const goodsWrapper = document.getElementById('goodsWrapper');
+            const goodsSelect = document.getElementById('goodsType');
+            if (country === "China") {
+                goodsWrapper.classList.remove('hidden');
+                goodsSelect.innerHTML = '<option value="">-- إختر صنف البضاعة --</option>';
+                const options = UAB_PRICES["China"][type];
+                options.forEach(p => {
+                    const opt = document.createElement('option');
+                    opt.value = p.price;
+                    opt.innerText = p.goods;
+                    goodsSelect.appendChild(opt);
+                });
+            } else { goodsWrapper.classList.add('hidden'); }
+        }
+        function showError(elementId, wrapperId) {
+            document.getElementById(elementId).style.display = 'block';
+            document.getElementById(wrapperId).classList.add('input-error');
+        }
+        function clearError(inputElement) {
+            const wrapper = inputElement.closest('.input-wrapper');
+            if (wrapper) wrapper.classList.remove('input-error');
+            const parentField = inputElement.closest('.input-field');
+            const errorMsg = parentField.querySelector('.error-text');
+            if (errorMsg) errorMsg.style.display = 'none';
+        }
+        function resetCalculator() {
+            document.querySelectorAll('input').forEach(input => { input.value = ''; clearError(input); });
+            document.querySelectorAll('select').forEach(select => { select.selectedIndex = 0; clearError(select); });
+            document.getElementById('calcResult').style.display = 'none';
+            document.getElementById('btnText').innerText = ' احسب التكلفة ';
+            isResultView = false;
+            updateUI();
+        }
+        function startCalculation() {
+            if (isResultView) { resetCalculator(); return; }
+            let hasError = false;
+            const country = document.getElementById('calcCountry').value;
+            const type = document.getElementById('shippingType').value;
+            if (!country) { showError('countryError', 'countryWrapper'); hasError = true; }
+            let pricePerUnit = 0;
+            if (country === "China") {
+                pricePerUnit = parseFloat(document.getElementById('goodsType').value);
+                if (!pricePerUnit) { showError('goodsError', 'goodsInputWrapper'); hasError = true; }
+            } else if (country) { pricePerUnit = UAB_PRICES[country][type]; }
+            let qty = 0;
+            if (type === 'جوي') {
+                qty = parseFloat(document.getElementById('calcWeight').value) || 0;
+                if (!qty) { showError('weightError', 'weightWrapper'); hasError = true; }
+            } else {
+                const directCbm = parseFloat(document.getElementById('calcCbm').value);
+                const l = parseFloat(document.getElementById('dimL').value) || 0;
+                const w = parseFloat(document.getElementById('dimW').value) || 0;
+                const h = parseFloat(document.getElementById('dimH').value) || 0;
+                if (directCbm > 0) { qty = directCbm; }
+                else if (l && w && h) { qty = (l * w * h) / 1000000; }
+                else { showError('cbmError', 'cbmWrapper'); hasError = true; }
+            }
+            if (hasError) return;
+            document.getElementById('totalPrice').innerText = (pricePerUnit * qty).toFixed(2);
+            document.getElementById('calcResult').style.display = 'block';
+            document.getElementById('btnText').innerText = ' حساب جديد ';
+            isResultView = true;
+        }
+        document.getElementById('calculateBtn').onclick = startCalculation;
+        window.addEventListener('keydown', function(e) { if (e.key === 'Enter') startCalculation(); });
+    </script>
+</body>
+</html>

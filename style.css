@@ -1,0 +1,146 @@
+/* 1. الإعدادات العامة والخلفية */
+body {
+    margin: 0; padding: 0; min-height: 100vh;
+    display: flex; flex-direction: column; 
+    align-items: center; justify-content: center;
+    background-color: #f4f6fb;
+    background-image: 
+        radial-gradient(1200px 700px at 15% 10%, rgba(66, 99, 255, .18), transparent 60%), 
+        radial-gradient(900px 600px at 85% 30%, rgba(0, 208, 255, .14), transparent 60%), 
+        radial-gradient(900px 700px at 50% 95%, rgba(130, 87, 255, .10), transparent 65%);
+    background-attachment: fixed; 
+    direction: rtl; 
+    font-family: 'Segoe UI', Tahoma, sans-serif; 
+}
+
+/* 2. الحاوية العلوية وأيقونات السوشيال ميديا */
+.topbar {
+    width: 100%;
+    padding: 15px;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.topbar-inner {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.social {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-btn .icon {
+    width: 18px;
+    height: 18px;
+    fill: #555;
+    transition: all 0.3s ease;
+}
+
+.icon-btn:hover .icon {
+    fill: #000;
+    transform: scale(1.1);
+}
+
+/* 3. الصندوق الأبيض (Form Container) */
+.form-container { 
+    background: #ffffff; 
+    padding: 30px; 
+    width: 340px; 
+    border-radius: 25px; 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08); 
+    z-index: 10;
+    text-align: center;
+}
+
+/* 4. الشعار فوق الإدخالات */
+.form-logo-header {
+    margin-bottom: 25px;
+}
+
+.form-logo-header img {
+    width: 100px; 
+    max-width: 100%; 
+    height: auto;
+    display: block;
+    margin: 0 auto 25px auto;
+    filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.1)); 
+}
+
+/* 5. حقول الإدخال */
+.input-field { margin-bottom: 18px; text-align: right; }
+.input-field label { display: block; margin-bottom: 8px; font-weight: bold; color: #333; font-size: 13px; }
+
+.input-wrapper { 
+    display: flex; 
+    border: 2px solid #000; 
+    border-radius: 0.8em; 
+    overflow: hidden; 
+    background: #fff; 
+    transition: all 0.3s ease;
+}
+
+input { 
+    width: 100%; border: none; padding: 12px; 
+    outline: none; text-align: right; font-size: 15px; 
+}
+
+.input-wrapper:focus-within {
+    border-color: #4263ff;
+}
+
+/* 6. الأزرار 3D العامة (تسجيل الدخول والأسعار) */
+.custom-btn { 
+    border: none; border-radius: 0.8em; background: #000; 
+    cursor: pointer; width: 100%; margin-top: 5px; padding: 0;
+    font-family: inherit;
+}
+
+.button_top { 
+    display: block; box-sizing: border-box; 
+    border: 2px solid #000; border-radius: 0.8em; 
+    padding: 0.75em 1.5em; background: #e8e8e8; color: #000; 
+    transform: translateY(-0.25em); transition: transform 0.1s ease; 
+    font-weight: bold; text-align: center; 
+}
+
+.custom-btn:hover .button_top { transform: translateY(-0.35em); }
+.custom-btn:active .button_top { transform: translateY(0); }
+
+/* 7. تنسيق زر الأسعار الأسبوعية الموحد */
+#weeklyPrices {
+    margin-top: 25px;
+    border-top: 1px dashed #eee;
+    padding-top: 20px;
+}
+
+#weeklyPrices {
+    margin-top: 25px;
+    border-top: 1px dashed #eee;
+    padding-top: 20px;
+}
+
+#weeklyPrices .custom-btn {
+    background: #000 !important; /* الظل الأسود */
+}
+
+#weeklyPrices .button_top {
+    background: #e8e8e8 !important; /* الوجه الرمادي */
+    border: 2px solid #000 !important;
+    color: #000 !important;
+}
+
+#weeklyPrices .custom-btn:hover .button_top {
+    background: #f5f5f5 !important;
+}
+
+/* 8. توافق الموبايل */
+@media (max-width: 600px) {
+    .form-container { width: 85%; padding: 25px; }
+    .icon-btn .icon { width: 16px; height: 16px; }
+}
